@@ -1,0 +1,3 @@
+@echo off
+echo Starting Nexus Research Center...
+start "" "%~dp0start.html"

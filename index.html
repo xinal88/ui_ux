@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Research Center - AI Architecture Design</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <button class="nav-icon-btn">☰</button>
+            <button class="nav-icon-btn">←</button>
+            <button class="nav-icon-btn">→</button>
+            <span class="project-name">Nexus Research Center</span>
+        </div>
+        <div class="nav-right">
+            <button class="nav-icon-btn">🌙</button>
+            <button class="nav-icon-btn">👤</button>
+            <button class="btn-share">Share</button>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+        <!-- Left Icon Sidebar -->
+        <aside class="left-icon-sidebar">
+            <button class="icon-btn" onclick="togglePanel('home')" title="Home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="togglePanel('search')" title="Search">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+            <button class="icon-btn active" onclick="togglePanel('furniture')" title="Furniture">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 9V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"></path>
+                    <path d="M4 9h16"></path>
+                    <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"></path>
+                    <path d="M4 18v2"></path>
+                    <path d="M20 18v2"></path>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="togglePanel('build')" title="Build">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+            </button>
+            <div style="flex: 1;"></div>
+            <button class="icon-btn" onclick="toggleDarkMode()" title="Dark Mode">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="toggleSettings()" title="Settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6 0l-4.2 4.2"></path>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="toggleFiles()" title="Files">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                    <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="toggleChat()" title="Chat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </button>
+        </aside>
+
+        <!-- Left Panel - Categories -->
+        <aside class="left-panel" id="leftPanel">
+            <div class="panel-header">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search furniture, materials..." onkeyup="handleSearch(event)">
+            </div>
+            
+            <!-- Tabs -->
+            <div class="panel-tabs">
+                <button class="tab-btn active" onclick="switchTab('build')">Build</button>
+                <button class="tab-btn" onclick="switchTab('furnish')">Furnish</button>
+                <button class="tab-btn" onclick="switchTab('outdoor')">Outdoor</button>
+            </div>
+            
+            <!-- Build Tab Content -->
+            <div class="tab-content active" id="buildTab">
+                <div class="items-grid">
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="wall">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18"></rect>
+                            </svg>
+                        </div>
+                        <span class="item-name">Wall</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="door">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                                <circle cx="18" cy="12" r="1"></circle>
+                            </svg>
+                        </div>
+                        <span class="item-name">Door</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="window">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18"></rect>
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="12" y1="3" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <span class="item-name">Window</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="stairs">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 21h18M3 18h6v-3h6v-3h6v-3h3"></path>
+                            </svg>
+                        </div>
+                        <span class="item-name">Stairs</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="column">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="9" y="2" width="6" height="20"></rect>
+                            </svg>
+                        </div>
+                        <span class="item-name">Column</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="beam">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="9" width="20" height="6"></rect>
+                            </svg>
+                        </div>
+                        <span class="item-name">Beam</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Furnish Tab Content -->
+            <div class="tab-content" id="furnishTab">
+                <div class="items-grid">
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="sofa">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 10v6h16v-6M4 16v2h16v-2M6 10V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </div>
+                        <span class="item-name">Sofa</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="table">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="8" width="18" height="2"></rect>
+                                <line x1="6" y1="10" x2="6" y2="20"></line>
+                                <line x1="18" y1="10" x2="18" y2="20"></line>
+                            </svg>
+                        </div>
+                        <span class="item-name">Table</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="chair">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 9V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M4 9h16M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9M4 18v2M20 18v2"></path>
+                            </svg>
+                        </div>
+                        <span class="item-name">Chair</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="desk">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="6" width="20" height="2"></rect>
+                                <line x1="4" y1="8" x2="4" y2="20"></line>
+                                <line x1="20" y1="8" x2="20" y2="20"></line>
+                                <rect x="8" y="12" width="8" height="6"></rect>
+                            </svg>
+                        </div>
+                        <span class="item-name">Desk</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="bed">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M2 12h20M2 12v6h20v-6M4 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"></path>
+                            </svg>
+                        </div>
+                        <span class="item-name">Bed</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="cabinet">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                                <line x1="12" y1="2" x2="12" y2="22"></line>
+                                <circle cx="9" cy="12" r="1"></circle>
+                                <circle cx="15" cy="12" r="1"></circle>
+                            </svg>
+                        </div>
+                        <span class="item-name">Cabinet</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Outdoor Tab Content -->
+            <div class="tab-content" id="outdoorTab">
+                <div class="items-grid">
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="tree">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="6"></circle>
+                                <line x1="12" y1="14" x2="12" y2="22"></line>
+                            </svg>
+                        </div>
+                        <span class="item-name">Tree</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="bench">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="10" width="20" height="2"></rect>
+                                <line x1="4" y1="12" x2="4" y2="18"></line>
+                                <line x1="20" y1="12" x2="20" y2="18"></line>
+                            </svg>
+                        </div>
+                        <span class="item-name">Bench</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="fountain">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="8"></circle>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <line x1="12" y1="4" x2="12" y2="8"></line>
+                            </svg>
+                        </div>
+                        <span class="item-name">Fountain</span>
+                    </div>
+                    <div class="item-card" draggable="true" ondragstart="dragStart(event)" data-type="lamp">
+                        <div class="item-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <line x1="12" y1="2" x2="12" y2="22"></line>
+                                <path d="M8 6h8l-2 6H10z"></path>
+                            </svg>
+                        </div>
+                        <span class="item-name">Lamp</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Import Button -->
+            <div class="panel-footer">
+                <button class="btn-import" onclick="document.getElementById('objImport').click()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Import 3D Object</span>
+                </button>
+                <input type="file" id="objImport" style="display: none;" accept=".obj,.fbx,.gltf,.glb" onchange="handleObjImport(event)">
+            </div>
+        </aside>
+
+        <!-- Center Canvas Area -->
+        <div class="canvas-area">
+            <!-- View Controls -->
+            <div class="view-controls">
+                <div class="layers-dropdown">
+                    <button class="dropdown-btn">Layers ▼</button>
+                </div>
+            </div>
+
+            <!-- 3D Viewport -->
+            <div class="viewport" id="viewport">
+                <canvas id="mainCanvas"></canvas>
+                
+                <!-- 2D/3D Toggle -->
+                <div class="view-toggle">
+                    <button class="view-toggle-btn active" onclick="switchViewMode('2d')">2D</button>
+                    <button class="view-toggle-btn" onclick="switchViewMode('3d')">3D</button>
+                </div>
+                
+                <!-- Floor Plan Overlay -->
+                <div class="floor-plan-container" id="floorPlan">
+                    <!-- Grid will be drawn here -->
+                </div>
+                
+                <!-- Furniture Action Menu -->
+                <div class="furniture-actions" id="furnitureActions">
+                    <div class="action-icons">
+                        <button class="action-icon" onclick="furnitureAction('view')" title="View">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                        <button class="action-icon" onclick="furnitureAction('material')" title="Material">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                                <path d="M2 12h20"></path>
+                            </svg>
+                        </button>
+                        <button class="action-icon" onclick="furnitureAction('texture')" title="Texture">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </button>
+                        <button class="action-icon" onclick="furnitureAction('rotate')" title="Rotate">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                            </svg>
+                        </button>
+                        <button class="action-icon" onclick="furnitureAction('delete')" title="Delete">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                        <button class="action-icon" onclick="furnitureAction('paint')" title="Paint">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"></path>
+                                <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path>
+                            </svg>
+                        </button>
+                        <button class="action-icon" onclick="furnitureAction('favorite')" title="Favorite">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </button>
+                        <button class="action-icon" onclick="furnitureAction('copy')" title="Copy">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Dimension Tools -->
+                <div class="dimension-tools">
+                    <button class="tool-btn active" onclick="setTool('wall')" title="Draw Wall">
+                        <span>▬</span>
+                    </button>
+                    <button class="tool-btn" onclick="setTool('door')" title="Add Door">
+                        <span>🚪</span>
+                    </button>
+                    <button class="tool-btn" onclick="setTool('window')" title="Add Window">
+                        <span>🪟</span>
+                    </button>
+                    <button class="tool-btn" onclick="setTool('dimension')" title="Add Dimension">
+                        <span>📏</span>
+                    </button>
+                    <button class="tool-btn" onclick="setTool('furniture')" title="Add Furniture">
+                        <span>🪑</span>
+                    </button>
+                </div>
+                
+                <!-- Zoom Controls -->
+                <div class="zoom-controls" style="position: absolute; bottom: 20px; right: 20px;">
+                    <button onclick="zoomIn()">+</button>
+                    <button onclick="zoomOut()">−</button>
+                </div>
+            </div>
+
+            <!-- Bottom Toolbar -->
+            <div class="bottom-toolbar">
+                <button class="view-mode-btn active" onclick="switchView('2d')">2D</button>
+                <button class="view-mode-btn" onclick="switchView('3d')">3D</button>
+                <button class="view-mode-btn" onclick="switchView('render')">Render</button>
+                <div class="zoom-controls">
+                    <button onclick="zoomOut()">−</button>
+                    <span id="zoomLevel">100%</span>
+                    <button onclick="zoomIn()">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar - Chat -->
+        <aside class="chat-sidebar" id="chatSidebar">
+            <button class="chat-toggle-btn" onclick="toggleChat()">💬</button>
+            
+            <div class="chat-header">
+                <h3>AI Laboratory Suite</h3>
+                <p class="chat-subtitle">Chat with AI</p>
+            </div>
+            
+            <div class="chat-messages-container" id="chatMessages">
+                <div class="message-group bot">
+                    <div class="message-content">
+                        <p>Next, I'll create renders of your building to help visualize the concept. It does well when you add context to the research center.</p>
+                    </div>
+                </div>
+                
+                <div class="building-renders">
+                    <div class="render-card">
+                        <img src="ui/Figma/Page2/Home.png" alt="Building Render" onerror="this.style.display='none'">
+                    </div>
+                    <div class="render-card">
+                        <img src="ui/Figma/Page2/Chat layout.png" alt="Interior Render" onerror="this.style.display='none'">
+                    </div>
+                </div>
+                
+                <div class="message-group bot">
+                    <div class="message-content">
+                        <p>Floorplans ↓</p>
+                    </div>
+                </div>
+                
+                <div class="message-group user">
+                    <div class="message-content">
+                        <p>Can you revise all cards</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <button class="attach-btn" onclick="document.getElementById('fileUpload').click()">
+                    <span>📎</span>
+                </button>
+                <input type="file" id="fileUpload" style="display: none;" accept="image/*" onchange="handleImageUpload(event)">
+                <input type="text" class="chat-input" placeholder="Ask AI about..." id="chatInput" onkeypress="handleChatEnter(event)">
+                <button class="send-btn" onclick="sendChatMessage()">
+                    <span>➤</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Floor Dimension Modal -->
+    <div id="dimensionModal" class="modal">
+        <div class="modal-content">
+            <h3>Create Floor Plan</h3>
+            <div class="input-group">
+                <label>Width (ft)</label>
+                <input type="number" id="floorWidth" value="100" min="10" max="500">
+            </div>
+            <div class="input-group">
+                <label>Length (ft)</label>
+                <input type="number" id="floorLength" value="80" min="10" max="500">
+            </div>
+            <div class="input-group">
+                <label>Height (ft)</label>
+                <input type="number" id="floorHeight" value="12" min="8" max="30">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeDimensionModal()">Cancel</button>
+                <button class="btn-primary" onclick="createFloorPlan()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/workspace.js"></script>
+    <script src="scripts/chat.js"></script>
+    <script src="scripts/floor-plan.js"></script>
+</body>
+</html>

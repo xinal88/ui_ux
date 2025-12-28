@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - AI Architecture Design Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #434343 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: black;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: black;
+        }
+        
+        .info {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            text-align: left;
+        }
+        
+        .info h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ AI Architecture Design Studio</h1>
+        <p class="subtitle">Create stunning architectural designs with AI assistance</p>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🪑</div>
+                <div class="feature-title">Furniture Library</div>
+                <div class="feature-desc">Drag & drop furniture items</div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🏗️</div>
+                <div class="feature-title">Construction Tools</div>
+                <div class="feature-desc">Walls, doors, windows & more</div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📁</div>
+                <div class="feature-title">3D Import</div>
+                <div class="feature-desc">Import custom 3D models</div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-title">AI Assistant</div>
+                <div class="feature-desc">Smart design suggestions</div>
+            </div>
+        </div>
+        
+        <div class="cta-buttons">
+            <a href="index.html" class="btn btn-primary">Launch Application</a>
+            <a href="QUICKSTART.md" class="btn btn-secondary">Quick Start Guide</a>
+        </div>
+        
+        <div class="info">
+            <h3>✨ What's Included</h3>
+            <ul>
+                <li>Interactive drag-and-drop workspace</li>
+                <li>Minimalist black & white design</li>
+                <li>Smooth animations and transitions</li>
+                <li>AI-powered chat assistant</li>
+                <li>Properties panel for object editing</li>
+                <li>Local project saving</li>
+                <li>Responsive design (desktop, tablet, mobile)</li>
+                <li>No installation required - runs in browser</li>
+            </ul>
+        </div>
+        
+        <div class="info" style="margin-top: 1.5rem;">
+            <h3>🚀 Quick Start</h3>
+            <ul>
+                <li>Click "Launch Application" above</li>
+                <li>Click "Start Creating" on the home page</li>
+                <li>Select "Furniture" from the left sidebar</li>
+                <li>Click any item to add it to your canvas</li>
+                <li>Drag objects to arrange them</li>
+                <li>Click the chat icon (💬) for AI help</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

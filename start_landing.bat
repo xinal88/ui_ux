@@ -1,0 +1,9 @@
+@echo off
+echo Starting AI Architecture Landing Page...
+echo.
+echo Opening landing page in your default browser...
+start landing.html
+echo.
+echo Landing page opened!
+echo Press any key to exit...
+pause > nul
